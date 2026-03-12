@@ -1,1042 +1,759 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bellissimo Espresso Point – Καφές Θεσσαλονίκη | Espresso Bar Θεσσαλονίκη</title>
-  <meta name="description" content="Bellissimo Espresso Point – Ο καλύτερος καφές στη Θεσσαλονίκη. Espresso bar στη Λεωφ. Βασιλίσσης Όλγας 41. Επισκεφθείτε μας για εξαιρετική εμπειρία καφέ." />
-  <meta name="keywords" content="καφές Θεσσαλονίκη, espresso bar Θεσσαλονίκη, καλός καφές Θεσσαλονίκη, bellissimo espresso, freddo espresso Θεσσαλονίκη" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ortus — Coffee Shop Θεσσαλονίκη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & TOKENS ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:     #2b2b2b;
+  --ink-soft:#6b6b6b;
+  --ink-faint:#c4c4c4;
+  --paper:   #faf8f5;
+  --white:   #ffffff;
+  --gold:    #a07840;
+  --gold-lt: #c49a58;
+  --rule:    rgba(43,43,43,.1);
+  --f-serif: 'Playfair Display',Georgia,serif;
+  --f-sans:  'Outfit',sans-serif;
+  --ease:    cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--f-sans);color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+/* ─── UTILITIES ──────────────────────────────────── */
+.container{width:min(1160px,92vw);margin-inline:auto}
+.label{
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-l.in{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-r.in{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
 
-  <style>
-    /* ── RESET & TOKENS ─────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ─── NAV ────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;inset-inline:0;z-index:200;
+  height:64px;display:flex;align-items:center;
+  transition:background .35s var(--ease),box-shadow .35s var(--ease);
+}
+#nav.solid{background:rgba(250,248,245,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--rule)}
+.nav-wrap{
+  width:100%;display:flex;align-items:center;
+  justify-content:space-between;padding-inline:clamp(1.25rem,5vw,3rem);
+}
+.nav-logo{
+  font-family:var(--f-serif);font-size:1.55rem;font-weight:400;
+  letter-spacing:.06em;color:var(--white);
+  transition:color .3s var(--ease);
+}
+#nav.solid .nav-logo{color:var(--ink)}
+.nav-links{list-style:none;display:flex;gap:2.5rem}
+.nav-links a{
+  font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.75);font-weight:400;
+  transition:color .25s var(--ease);
+}
+#nav.solid .nav-links a{color:var(--ink-soft)}
+.nav-links a:hover,#nav.solid .nav-links a:hover{color:var(--gold)}
+.nav-phone{
+  font-size:.75rem;letter-spacing:.08em;
+  color:rgba(255,255,255,.75);font-weight:400;
+  transition:color .25s var(--ease);display:flex;align-items:center;gap:.5rem;
+}
+#nav.solid .nav-phone{color:var(--ink-soft)}
+.nav-phone:hover{color:var(--gold) !important}
+.burger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:4px;
+}
+.burger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--white);transition:all .3s var(--ease);
+}
+#nav.solid .burger span{background:var(--ink)}
 
-    :root {
-      --white:  #FFFFFF;
-      --black:  #131313;
-      --gold:   #C89D6A;
-      --gold-light: #d9b48a;
-      --gold-dark:  #a67c4e;
-      --off-white: #f8f4ef;
-      --warm-gray: #e8e0d6;
-      --text-muted: #666;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Jost', sans-serif;
-      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      --shadow-soft: 0 4px 30px rgba(19,19,19,0.08);
-      --shadow-med:  0 8px 50px rgba(19,19,19,0.14);
-    }
+/* mobile overlay */
+.mob{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:var(--ink);flex-direction:column;
+  align-items:center;justify-content:center;gap:2.8rem;
+}
+.mob.open{display:flex}
+.mob a{
+  font-family:var(--f-serif);font-size:2rem;font-style:italic;
+  color:var(--white);transition:color .2s;
+}
+.mob a:hover{color:var(--gold-lt)}
+.mob-close{
+  position:absolute;top:1.4rem;right:5%;
+  font-size:1.6rem;color:var(--white);
+  background:none;border:none;cursor:pointer;
+}
 
-    html { scroll-behavior: smooth; }
+/* ─── HERO ───────────────────────────────────────── */
+#hero{
+  position:relative;height:100svh;min-height:600px;
+  display:flex;align-items:flex-end;
+  background:#1c1a17;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1c1a17 0%,#2e2820 55%,#1c1a17 100%);
+}
+.hero-rings{
+  position:absolute;inset:0;overflow:hidden;opacity:.06;
+}
+.hero-rings::before,.hero-rings::after{
+  content:'';position:absolute;border-radius:50%;
+  border:1px solid var(--white);
+}
+.hero-rings::before{width:700px;height:700px;top:-120px;right:-100px}
+.hero-rings::after{width:420px;height:420px;bottom:-80px;left:-60px}
+.hero-body{
+  position:relative;width:100%;
+  padding:0 clamp(1.5rem,8vw,6rem) clamp(3.5rem,8vh,6rem);
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:.75rem;
+  margin-bottom:1.6rem;
+}
+.hero-kicker-line{width:32px;height:1px;background:var(--gold)}
+.hero-kicker span{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1.hero-title{
+  font-family:var(--f-serif);
+  font-size:clamp(3.2rem,8.5vw,8rem);
+  font-weight:400;line-height:.95;
+  color:var(--white);
+  max-width:14ch;
+}
+h1.hero-title em{font-style:italic;color:var(--gold-lt)}
+.hero-row{
+  display:flex;align-items:flex-end;
+  justify-content:space-between;flex-wrap:wrap;gap:2rem;
+  margin-top:3rem;
+}
+.hero-desc{
+  max-width:38ch;font-size:1rem;line-height:1.75;
+  color:rgba(255,255,255,.55);font-weight:300;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.85rem 2rem;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:500;border-radius:2px;
+  transition:all .28s var(--ease);font-family:var(--f-sans);
+  cursor:pointer;border:none;
+}
+.btn-solid{background:var(--gold);color:var(--white)}
+.btn-solid:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,.3);
+}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.06)}
+.hero-scroll-hint{
+  position:absolute;right:clamp(1.5rem,5vw,4rem);
+  bottom:clamp(2rem,5vh,4rem);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  color:rgba(255,255,255,.3);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+}
+.scroll-bar{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 
-    body {
-      font-family: var(--font-body);
-      background: var(--off-white);
-      color: var(--black);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
+/* ─── SECTION BASE ───────────────────────────────── */
+section{padding-block:clamp(4.5rem,10vw,8rem)}
+.sec-head{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 
-    img { display: block; max-width: 100%; }
+/* ─── ABOUT ──────────────────────────────────────── */
+#about{background:var(--white)}
+.about-layout{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:clamp(2rem,6vw,7rem);
+  align-items:start;
+}
+.about-left{position:sticky;top:96px}
+.about-num{
+  font-family:var(--f-serif);font-size:clamp(5rem,12vw,9rem);
+  font-weight:400;line-height:1;color:var(--ink);
+  opacity:.06;line-height:.85;user-select:none;
+  margin-bottom:1.5rem;
+}
+.about-left h2{
+  font-family:var(--f-serif);
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:400;line-height:1.15;
+  color:var(--ink);
+}
+.about-left h2 em{font-style:italic;color:var(--gold)}
+.about-rule{width:36px;height:1px;background:var(--gold);margin:1.6rem 0}
+.about-tagline{
+  font-size:.85rem;line-height:1.8;
+  color:var(--ink-soft);font-weight:300;
+}
+.about-right p{
+  font-size:1.05rem;line-height:1.9;color:var(--ink-soft);
+  font-weight:300;margin-bottom:1.4rem;
+}
+.about-right p strong{color:var(--ink);font-weight:500}
+.stats-row{
+  display:flex;gap:3rem;flex-wrap:wrap;
+  margin-top:3rem;padding-top:3rem;
+  border-top:1px solid var(--rule);
+}
+.stat .n{
+  font-family:var(--f-serif);font-size:2.6rem;
+  font-weight:400;color:var(--gold);line-height:1;
+}
+.stat .t{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:.35rem;
+}
 
-    /* ── SCROLLBAR ──────────────────────────────────── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--off-white); }
-    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+/* ─── DIVIDER BAND ───────────────────────────────── */
+.band{
+  padding-block:3rem;background:var(--ink);
+  overflow:hidden;white-space:nowrap;
+}
+.band-track{
+  display:inline-flex;gap:3rem;
+  animation:marquee 22s linear infinite;
+}
+.band-track span{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:1.1rem;color:rgba(255,255,255,.35);
+  flex-shrink:0;
+}
+.band-track span.dot{color:var(--gold);font-style:normal}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-    /* ── NAV ────────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 5%;
-      background: rgba(19,19,19,0.0);
-      backdrop-filter: blur(0px);
-      transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition);
-    }
-    nav.scrolled {
-      background: rgba(19,19,19,0.92);
-      backdrop-filter: blur(16px);
-      padding: 0.7rem 5%;
-    }
+/* ─── MENU ───────────────────────────────────────── */
+#menu{background:var(--paper)}
+.menu-head{text-align:center}
+.menu-head h2{
+  font-family:var(--f-serif);font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:400;line-height:1.1;color:var(--ink);margin-top:.6rem;
+}
+.menu-head h2 em{font-style:italic;color:var(--gold)}
+.menu-head .sub{
+  margin-top:1rem;font-size:.95rem;line-height:1.7;
+  color:var(--ink-soft);font-weight:300;max-width:42ch;margin-inline:auto;
+}
+.tabs{
+  display:flex;justify-content:center;gap:.5rem;
+  flex-wrap:wrap;margin:2.8rem 0 3.5rem;
+}
+.tab{
+  padding:.55rem 1.5rem;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--ink-soft);cursor:pointer;border-radius:2px;
+  font-family:var(--f-sans);font-weight:500;
+  transition:all .25s var(--ease);
+}
+.tab.on,.tab:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);
+}
+.m-card{
+  background:var(--white);padding:2rem 1.8rem;
+  display:flex;flex-direction:column;gap:.6rem;
+  transition:background .25s var(--ease);
+}
+.m-card:hover{background:var(--paper)}
+.m-icon{font-size:1.4rem;margin-bottom:.2rem}
+.m-name{
+  font-family:var(--f-serif);font-size:1.2rem;
+  font-weight:400;color:var(--ink);
+}
+.m-desc{font-size:.82rem;line-height:1.65;color:var(--ink-soft);font-weight:300}
+.m-card.hide{display:none}
 
-    .nav-logo {
-      display: flex; flex-direction: column; line-height: 1;
-      text-decoration: none;
-    }
-    .nav-logo .logo-main {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.04em;
-    }
-    .nav-logo .logo-sub {
-      font-family: var(--font-body);
-      font-size: 0.6rem;
-      font-weight: 300;
-      color: var(--gold);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
+/* ─── WHY ────────────────────────────────────────── */
+#why{background:var(--white)}
+.why-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,5vw,6rem);
+  align-items:start;
+}
+.why-left h2{
+  font-family:var(--f-serif);font-size:clamp(2rem,4vw,3rem);
+  font-weight:400;line-height:1.15;color:var(--ink);margin-top:.5rem;
+}
+.why-left h2 em{font-style:italic;color:var(--gold)}
+.why-rule{width:36px;height:1px;background:var(--gold);margin:1.6rem 0}
+.why-left p{
+  font-size:.95rem;line-height:1.85;color:var(--ink-soft);font-weight:300;
+}
+.feats{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.feat{
+  display:flex;gap:1.4rem;align-items:flex-start;
+  padding:1.6rem 0;border-bottom:1px solid var(--rule);
+}
+.feat-num{
+  font-family:var(--f-serif);font-size:.85rem;font-style:italic;
+  color:var(--gold);min-width:28px;padding-top:.15rem;font-weight:400;
+}
+.feat-body h4{
+  font-size:.78rem;letter-spacing:.12em;font-weight:500;
+  color:var(--ink);margin-bottom:.35rem;text-transform:uppercase;
+}
+.feat-body p{font-size:.85rem;line-height:1.7;color:var(--ink-soft);font-weight:300}
 
-    .nav-links {
-      display: flex; gap: 2rem; list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: rgba(255,255,255,0.8);
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: color var(--transition);
-    }
-    .nav-links a:hover { color: var(--gold); }
+/* ─── TESTIMONIALS ───────────────────────────────── */
+#testi{background:var(--paper)}
+.testi-head{text-align:center;margin-bottom:3.5rem}
+.testi-head h2{
+  font-family:var(--f-serif);font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:400;line-height:1.1;color:var(--ink);margin-top:.5rem;
+}
+.testi-head h2 em{font-style:italic;color:var(--gold)}
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.2rem;
+}
+.tcard{
+  background:var(--white);padding:2.2rem;
+  border:1px solid var(--rule);border-radius:2px;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:box-shadow .3s var(--ease),transform .3s var(--ease);
+}
+.tcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.07);transform:translateY(-3px)}
+.tcard-stars{color:var(--gold);font-size:.8rem;letter-spacing:.1em}
+.tcard-text{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:1rem;line-height:1.75;color:var(--ink);flex:1;
+}
+.tcard-author{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint);
+}
 
-    .nav-cta {
-      background: var(--gold);
-      color: var(--black) !important;
-      padding: 0.5rem 1.2rem;
-      border-radius: 2px;
-      font-weight: 500 !important;
-    }
-    .nav-cta:hover { background: var(--gold-light); color: var(--black) !important; }
+/* ─── LOCATION ───────────────────────────────────── */
+#location{background:var(--ink);color:var(--white)}
+.loc-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,5vw,6rem);
+  align-items:start;
+}
+.loc-left .label{color:var(--gold-lt)}
+.loc-left h2{
+  font-family:var(--f-serif);font-size:clamp(2rem,4vw,3rem);
+  font-weight:400;line-height:1.15;color:var(--white);margin-top:.5rem;
+}
+.loc-left h2 em{font-style:italic;color:var(--gold-lt)}
+.loc-rule{width:36px;height:1px;background:var(--gold);margin:1.6rem 0}
+.loc-left p{font-size:.95rem;line-height:1.85;color:rgba(255,255,255,.5);font-weight:300}
+.loc-details{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.4rem}
+.loc-row{display:flex;gap:1.2rem;align-items:flex-start}
+.loc-ico{
+  width:36px;height:36px;background:rgba(255,255,255,.06);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;flex-shrink:0;margin-top:.1rem;
+}
+.loc-info strong{
+  display:block;font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.25rem;font-weight:400;
+}
+.loc-info span{font-size:.92rem;color:rgba(255,255,255,.7);line-height:1.6}
+.loc-info a{color:rgba(255,255,255,.7);transition:color .2s}
+.loc-info a:hover{color:var(--gold-lt)}
+.map-wrap{
+  border-radius:3px;overflow:hidden;height:420px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
 
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; background: none; border: none; padding: 4px;
-    }
-    .nav-hamburger span {
-      display: block; width: 24px; height: 2px; background: var(--white);
-      transition: var(--transition);
-    }
+/* ─── HOURS STRIP ────────────────────────────────── */
+#hours{background:var(--paper);padding-block:clamp(3rem,6vw,5rem)}
+.hours-inner{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);
+}
+.hday{
+  background:var(--white);padding:1.6rem 1.2rem;
+  display:flex;flex-direction:column;gap:.4rem;
+  transition:background .2s var(--ease);
+}
+.hday:hover{background:var(--paper)}
+.hday.closed{opacity:.45}
+.hday .day{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.hday .time{font-family:var(--f-serif);font-size:1rem;color:var(--ink);font-weight:400}
+.hday.closed .time{color:var(--ink-faint)}
 
-    .mobile-menu {
-      display: none; position: fixed; inset: 0; z-index: 99;
-      background: var(--black); flex-direction: column;
-      align-items: center; justify-content: center; gap: 2.5rem;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      text-decoration: none; color: var(--white);
-      font-family: var(--font-display);
-      font-size: 2rem; font-weight: 300;
-      letter-spacing: 0.05em;
-      transition: color var(--transition);
-    }
-    .mobile-menu a:hover { color: var(--gold); }
-    .mobile-close {
-      position: absolute; top: 1.5rem; right: 5%;
-      background: none; border: none; cursor: pointer;
-      color: var(--white); font-size: 2rem; line-height: 1;
-    }
+/* ─── CONTACT CTA ────────────────────────────────── */
+#cta{background:var(--gold);padding-block:clamp(3.5rem,7vw,6rem)}
+.cta-wrap{
+  display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:2rem;
+}
+.cta-text h2{
+  font-family:var(--f-serif);font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:400;color:var(--white);line-height:1.1;
+}
+.cta-text h2 em{font-style:italic}
+.cta-text p{font-size:.95rem;color:rgba(255,255,255,.75);font-weight:300;margin-top:.6rem}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:.7rem;
+  padding:1rem 2.4rem;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:500;
+  background:var(--white);color:var(--gold);
+  border-radius:2px;transition:all .28s var(--ease);font-family:var(--f-sans);
+  white-space:nowrap;
+}
+.btn-cta:hover{background:var(--ink);color:var(--white);transform:translateY(-2px)}
 
-    /* ── HERO ───────────────────────────────────────── */
-    #hero {
-      position: relative; height: 100vh; min-height: 600px;
-      display: flex; align-items: center;
-      overflow: hidden;
-    }
+/* ─── FOOTER ─────────────────────────────────────── */
+footer{background:#181614;padding:clamp(3rem,5vw,4.5rem) 0 2rem}
+.foot-wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(2rem,4vw,4rem)}
+.foot-logo{font-family:var(--f-serif);font-size:1.8rem;color:var(--white);letter-spacing:.08em}
+.foot-tagline{font-size:.82rem;color:rgba(255,255,255,.3);margin-top:.6rem;line-height:1.7;font-weight:300}
+.foot-col h5{
+  font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-lt);margin-bottom:1.1rem;font-weight:500;
+}
+.foot-col p,.foot-col a{
+  font-size:.82rem;color:rgba(255,255,255,.38);
+  line-height:1.9;display:block;transition:color .2s;font-weight:300;
+}
+.foot-col a:hover{color:var(--gold-lt)}
+.foot-bottom{
+  margin-top:3rem;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.foot-bottom p,.foot-bottom a{
+  font-size:.72rem;color:rgba(255,255,255,.2);font-weight:300;
+}
 
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(160deg, rgba(19,19,19,0.72) 0%, rgba(19,19,19,0.45) 60%, rgba(200,157,106,0.2) 100%),
-        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;
-    }
-
-    /* grain overlay */
-    .hero-bg::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative; z-index: 2;
-      padding: 0 5%; max-width: 800px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--gold); font-weight: 400; margin-bottom: 1.5rem;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.9s 0.2s forwards;
-    }
-    .hero-eyebrow::before {
-      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 300;
-      color: var(--white);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.3rem;
-      opacity: 0; transform: translateY(30px);
-      animation: fadeUp 0.9s 0.35s forwards;
-    }
-    .hero-title em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
-      color: rgba(255,255,255,0.75);
-      font-weight: 300;
-      letter-spacing: 0.02em;
-      margin: 1.2rem 0 2.5rem;
-      max-width: 500px;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.9s 0.5s forwards;
-    }
-
-    .hero-btns {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      opacity: 0; transform: translateY(20px);
-      animation: fadeUp 0.9s 0.65s forwards;
-    }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--gold); color: var(--black);
-      padding: 0.9rem 2.2rem;
-      font-family: var(--font-body); font-size: 0.82rem;
-      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
-      text-decoration: none; border: none; cursor: pointer;
-      transition: var(--transition);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    }
-    .btn-primary:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(200,157,106,0.4);
-    }
-
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: transparent; color: var(--white);
-      padding: 0.9rem 2.2rem;
-      font-family: var(--font-body); font-size: 0.82rem;
-      font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
-      text-decoration: none; border: 1px solid rgba(255,255,255,0.4);
-      cursor: pointer; transition: var(--transition);
-    }
-    .btn-outline:hover {
-      border-color: var(--gold); color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .hero-scroll {
-      position: absolute; bottom: 2.5rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-      color: rgba(255,255,255,0.5); font-size: 0.65rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      animation: bounce 2s ease-in-out infinite;
-    }
-    .hero-scroll::after {
-      content: ''; width: 1px; height: 40px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
-    }
-
-    /* ── DIVIDER ────────────────────────────────────── */
-    .section-divider {
-      display: flex; align-items: center; gap: 1.5rem;
-      margin: 0 auto 3rem;
-    }
-    .section-divider::before, .section-divider::after {
-      content: ''; flex: 1; height: 1px; background: var(--warm-gray);
-    }
-    .divider-icon {
-      width: 30px; height: 30px; fill: var(--gold);
-    }
-
-    /* ── SECTIONS ───────────────────────────────────── */
-    section { padding: 6rem 5%; }
-
-    .section-label {
-      display: block;
-      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--gold); font-weight: 500; margin-bottom: 0.8rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
-
-    /* ── ABOUT ──────────────────────────────────────── */
-    #about {
-      background: var(--black);
-      color: var(--white);
-    }
-    .about-inner {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto;
-    }
-
-    .about-image-wrap {
-      position: relative;
-    }
-    .about-image-wrap::before {
-      content: '';
-      position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px;
-      border: 1px solid rgba(200,157,106,0.3);
-      pointer-events: none;
-    }
-    .about-img {
-      width: 100%; height: 500px; object-fit: cover;
-      filter: sepia(15%) contrast(105%);
-    }
-
-    .about-badge {
-      position: absolute; bottom: -20px; right: -20px;
-      background: var(--gold); color: var(--black);
-      width: 110px; height: 110px;
-      border-radius: 50%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-family: var(--font-display);
-      text-align: center;
-    }
-    .about-badge .num { font-size: 2.2rem; font-weight: 600; line-height: 1; }
-    .about-badge .lbl { font-size: 0.6rem; letter-spacing: 0.1em; margin-top: 2px; }
-
-    .about-text { display: flex; flex-direction: column; gap: 1.5rem; }
-    .about-text .section-title { color: var(--white); }
-    .about-text p {
-      color: rgba(255,255,255,0.7);
-      font-size: 0.98rem; line-height: 1.85;
-      font-weight: 300;
-    }
-    .about-text p strong { color: var(--gold); font-weight: 500; }
-
-    .about-stats {
-      display: flex; gap: 2.5rem; padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    .stat { display: flex; flex-direction: column; }
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 2.5rem; font-weight: 300; color: var(--gold); line-height: 1;
-    }
-    .stat-lbl {
-      font-size: 0.7rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: rgba(255,255,255,0.5);
-      margin-top: 4px;
-    }
-
-    /* ── MENU ───────────────────────────────────────── */
-    #menu { background: var(--off-white); }
-    .menu-inner { max-width: 1100px; margin: 0 auto; }
-    .menu-header { text-align: center; margin-bottom: 4rem; }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--warm-gray);
-    }
-    .menu-card {
-      background: var(--white);
-      padding: 2.5rem 2rem;
-      position: relative; overflow: hidden;
-      transition: var(--transition);
-    }
-    .menu-card::before {
-      content: '';
-      position: absolute; bottom: 0; left: 0;
-      height: 3px; width: 0;
-      background: var(--gold);
-      transition: width var(--transition);
-    }
-    .menu-card:hover::before { width: 100%; }
-    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-med); }
-
-    .menu-card-icon {
-      font-size: 2.2rem; margin-bottom: 1.2rem;
-    }
-    .menu-card-name {
-      font-family: var(--font-display);
-      font-size: 1.55rem; font-weight: 400;
-      margin-bottom: 0.6rem;
-    }
-    .menu-card-desc {
-      font-size: 0.85rem; color: var(--text-muted);
-      line-height: 1.7; font-weight: 300;
-    }
-    .menu-card-tag {
-      display: inline-block; margin-top: 1rem;
-      padding: 0.3rem 0.8rem;
-      background: rgba(200,157,106,0.12);
-      color: var(--gold-dark); font-size: 0.68rem;
-      letter-spacing: 0.15em; text-transform: uppercase;
-    }
-
-    /* ── WHY US ─────────────────────────────────────── */
-    #why {
-      background: var(--black);
-      color: var(--white);
-    }
-    .why-inner { max-width: 1100px; margin: 0 auto; }
-    .why-header { margin-bottom: 4rem; }
-    .why-header .section-title { color: var(--white); }
-
-    .why-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-    }
-    .why-card {
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 2.5rem 1.8rem;
-      transition: var(--transition);
-    }
-    .why-card:hover {
-      border-color: var(--gold);
-      background: rgba(200,157,106,0.05);
-      transform: translateY(-4px);
-    }
-    .why-num {
-      font-family: var(--font-display);
-      font-size: 3.5rem; font-weight: 300;
-      color: rgba(200,157,106,0.25); line-height: 1;
-      margin-bottom: 1.2rem;
-    }
-    .why-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem; font-weight: 400;
-      color: var(--white); margin-bottom: 0.7rem;
-    }
-    .why-desc {
-      font-size: 0.85rem; color: rgba(255,255,255,0.55);
-      line-height: 1.75; font-weight: 300;
-    }
-
-    /* ── REVIEWS ────────────────────────────────────── */
-    #reviews { background: var(--off-white); }
-    .reviews-inner { max-width: 1100px; margin: 0 auto; }
-    .reviews-header { text-align: center; margin-bottom: 4rem; }
-
-    .reviews-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
-    }
-    .review-card {
-      background: var(--white);
-      padding: 2.5rem;
-      position: relative;
-      box-shadow: var(--shadow-soft);
-      transition: var(--transition);
-    }
-    .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-med); }
-    .review-card:first-child {
-      grid-column: span 2;
-      background: var(--black); color: var(--white);
-    }
-
-    .review-quote {
-      position: absolute; top: 1.5rem; right: 2rem;
-      font-family: var(--font-display);
-      font-size: 5rem; font-weight: 600;
-      color: rgba(200,157,106,0.15); line-height: 1;
-      user-select: none;
-    }
-    .review-text {
-      font-family: var(--font-display);
-      font-size: 1.2rem; font-weight: 300; font-style: italic;
-      line-height: 1.7; margin-bottom: 1.5rem;
-    }
-    .review-card:first-child .review-text { color: rgba(255,255,255,0.9); font-size: 1.45rem; }
-    .review-author {
-      display: flex; align-items: center; gap: 0.8rem;
-    }
-    .review-avatar {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--gold); display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; font-weight: 600; color: var(--black);
-      font-family: var(--font-display); flex-shrink: 0;
-    }
-    .review-name { font-size: 0.85rem; font-weight: 500; }
-    .review-card:first-child .review-name { color: rgba(255,255,255,0.8); }
-    .review-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; }
-
-    /* ── GALLERY ────────────────────────────────────── */
-    #gallery {
-      padding: 0;
-      background: var(--black);
-    }
-    .gallery-header {
-      padding: 5rem 5% 3rem;
-      text-align: center;
-    }
-    .gallery-header .section-title { color: var(--white); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      grid-template-rows: 260px 260px;
-      gap: 3px;
-    }
-    .gallery-item {
-      overflow: hidden; position: relative;
-    }
-    .gallery-item:first-child { grid-row: span 2; }
-
-    .gallery-item img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.6s ease;
-      filter: sepia(10%) contrast(105%);
-    }
-    .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(19,19,19,0.6) 0%, transparent 50%);
-      opacity: 0; transition: var(--transition);
-    }
-    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-
-    /* ── CONTACT ────────────────────────────────────── */
-    #contact { background: var(--off-white); }
-    .contact-inner { max-width: 1100px; margin: 0 auto; }
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1.5fr;
-      gap: 5rem; align-items: start;
-    }
-    .contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
-
-    .contact-block { display: flex; flex-direction: column; gap: 0.5rem; }
-    .contact-block-label {
-      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--gold); font-weight: 500;
-    }
-    .contact-block-value {
-      font-size: 0.95rem; color: var(--black); font-weight: 400; line-height: 1.6;
-    }
-    .contact-block a {
-      color: var(--black); text-decoration: none;
-      transition: color var(--transition);
-    }
-    .contact-block a:hover { color: var(--gold); }
-
-    .hours-table { display: flex; flex-direction: column; gap: 0.35rem; }
-    .hours-row {
-      display: flex; justify-content: space-between;
-      font-size: 0.88rem; padding: 0.4rem 0;
-      border-bottom: 1px solid rgba(200,157,106,0.15);
-    }
-    .hours-row .day { color: var(--black); font-weight: 400; }
-    .hours-row .time { color: var(--gold-dark); font-weight: 300; }
-
-    .contact-map {
-      overflow: hidden;
-      border-radius: 2px;
-      box-shadow: var(--shadow-med);
-    }
-    .contact-map iframe {
-      width: 100%; height: 420px; border: 0; display: block;
-      filter: grayscale(20%) contrast(105%);
-    }
-
-    .call-btn-mobile {
-      display: none; margin-top: 1.5rem;
-    }
-    .call-btn-mobile a {
-      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
-      background: var(--gold); color: var(--black);
-      padding: 1rem 2rem; text-decoration: none;
-      font-weight: 600; font-size: 1rem;
-      border-radius: 2px;
-    }
-
-    /* ── FOOTER ─────────────────────────────────────── */
-    footer {
-      background: var(--black); color: rgba(255,255,255,0.5);
-      padding: 3rem 5%;
-      text-align: center;
-    }
-    .footer-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
-    }
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.8rem; font-weight: 300;
-      color: var(--gold);
-    }
-    .footer-tagline { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; }
-    .footer-sep { width: 40px; height: 1px; background: rgba(200,157,106,0.3); }
-    .footer-bottom { font-size: 0.75rem; }
-
-    /* ── ANIMATIONS ─────────────────────────────────── */
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50%       { transform: translateX(-50%) translateY(8px); }
-    }
-
-    .reveal {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1; transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-
-    /* ── RESPONSIVE ─────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .menu-grid { grid-template-columns: repeat(2, 1fr); }
-      .why-grid  { grid-template-columns: repeat(2, 1fr); }
-      .about-inner { gap: 3rem; }
-    }
-
-    @media (max-width: 768px) {
-      section { padding: 4rem 5%; }
-
-      .nav-links { display: none; }
-      .nav-hamburger { display: flex; }
-
-      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
-
-      .about-inner { grid-template-columns: 1fr; }
-      .about-image-wrap::before { display: none; }
-      .about-badge { width: 85px; height: 85px; }
-      .about-badge .num { font-size: 1.8rem; }
-      .about-stats { gap: 1.5rem; }
-
-      .menu-grid { grid-template-columns: 1fr; gap: 1px; }
-
-      .why-grid { grid-template-columns: 1fr; gap: 1rem; }
-
-      .reviews-grid { grid-template-columns: 1fr; }
-      .review-card:first-child { grid-column: span 1; }
-
-      .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 200px 200px 200px;
-      }
-      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
-
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-
-      .call-btn-mobile { display: block; }
-    }
-
-    @media (max-width: 480px) {
-      .hero-btns { flex-direction: column; }
-      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
-      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: unset; }
-      .gallery-item:first-child { grid-column: auto; grid-row: auto; }
-      .gallery-item { height: 200px; }
-    }
-  </style>
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links,.nav-phone{display:none}
+  .burger{display:flex}
+  .about-layout{grid-template-columns:1fr}
+  .about-left{position:static}
+  .about-num{font-size:5rem;margin-bottom:.5rem}
+  .why-layout{grid-template-columns:1fr}
+  .loc-layout{grid-template-columns:1fr}
+  .foot-wrap{grid-template-columns:1fr 1fr}
+  .cta-wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:600px){
+  section{padding-block:clamp(3rem,7vw,5rem)}
+  .foot-wrap{grid-template-columns:1fr}
+  .stats-row{gap:2rem}
+  .hero-row{flex-direction:column;align-items:flex-start}
+  .hours-inner{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
 <body>
 
-  <!-- ── NAV ────────────────────────────────────────── -->
-  <nav id="navbar">
-    <a href="#hero" class="nav-logo">
-      <span class="logo-main">Bellissimo</span>
-      <span class="logo-sub">Espresso Point</span>
-    </a>
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-wrap">
+    <a href="#hero" class="nav-logo">Ortus</a>
     <ul class="nav-links">
-      <li><a href="#about">Σχετικά</a></li>
+      <li><a href="#about">Για Εμάς</a></li>
       <li><a href="#menu">Μενού</a></li>
       <li><a href="#why">Γιατί Εμείς</a></li>
-      <li><a href="#reviews">Κριτικές</a></li>
-      <li><a href="#contact" class="nav-cta">Βρες Μας</a></li>
+      <li><a href="#testi">Κριτικές</a></li>
+      <li><a href="#location">Τοποθεσία</a></li>
     </ul>
-    <button class="nav-hamburger" id="menuToggle" aria-label="Μενού">
+    <a href="tel:2316024049" class="nav-phone">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      2316 024 049
+    </a>
+    <button class="burger" id="burger" aria-label="Μενού">
       <span></span><span></span><span></span>
     </button>
-  </nav>
-
-  <!-- ── MOBILE MENU ─────────────────────────────────── -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" id="menuClose">✕</button>
-    <a href="#about"   onclick="closeMobile()">Σχετικά</a>
-    <a href="#menu"    onclick="closeMobile()">Μενού</a>
-    <a href="#why"     onclick="closeMobile()">Γιατί Εμείς</a>
-    <a href="#reviews" onclick="closeMobile()">Κριτικές</a>
-    <a href="#gallery" onclick="closeMobile()">Gallery</a>
-    <a href="#contact" onclick="closeMobile()">Επικοινωνία</a>
   </div>
+</nav>
 
-  <!-- ── HERO ───────────────────────────────────────── -->
-  <section id="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">Θεσσαλονίκη · Εσπρεσσάδικο</span>
-      <h1 class="hero-title">
-        Η τέλεια<br>
-        <em>γεύση</em><br>
-        καφέ
-      </h1>
-      <p class="hero-subtitle">
-        Στο Bellissimo ξεκινάς τη μέρα σου σωστά.
-        Αχνιστό espresso, κρεμάτο freddo και η ζεστασιά που αξίζεις.
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#about" class="mob-link">Για Εμάς</a>
+  <a href="#menu" class="mob-link">Μενού</a>
+  <a href="#why" class="mob-link">Γιατί Εμείς</a>
+  <a href="#testi" class="mob-link">Κριτικές</a>
+  <a href="#location" class="mob-link">Τοποθεσία</a>
+  <a href="tel:2316024049" class="mob-link" style="color:var(--gold-lt)">2316 024 049</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings"></div>
+  <div class="hero-body">
+    <div class="hero-kicker">
+      <span class="hero-kicker-line"></span>
+      <span>Καφετέρια · Θεσσαλονίκη</span>
+    </div>
+    <h1 class="hero-title">
+      Ο Καφές<br/>που<br/>Αξίζεις <em>Σήμερα.</em>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-desc">
+        Φρέσκα αρώματα, ποιοτικά σνακ και θερμή υποδοχή κάθε μέρα στη Βασιλίσσης Όλγας.
       </p>
-      <div class="hero-btns">
-        <a href="tel:2310821906" class="btn-primary">
-          <span>📞</span> Κάλεσε μας
-        </a>
-        <a href="https://maps.google.com/?q=Λεωφ.+Βασιλίσσης+Όλγας+41,+Θεσσαλονίκη" target="_blank" rel="noopener" class="btn-outline">
-          <span>📍</span> Βρες μας στον χάρτη
-        </a>
+      <div class="hero-ctas">
+        <a href="tel:2316024049" class="btn btn-solid">📞 Καλέστε Μας</a>
+        <a href="#location" class="btn btn-ghost">Βρείτε Μας</a>
       </div>
     </div>
-    <div class="hero-scroll">Κάτω</div>
-  </section>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-bar"></div>
+    <span>scroll</span>
+  </div>
+</section>
 
-  <!-- ── ABOUT ──────────────────────────────────────── -->
-  <section id="about">
-    <div class="about-inner">
-      <div class="about-image-wrap reveal">
-        <img
-          class="about-img"
-          src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80"
-          alt="Barista ετοιμάζει espresso στο Bellissimo Espresso Point Θεσσαλονίκη"
-          loading="lazy"
-        />
-        <div class="about-badge">
-          <span class="num">100%</span>
-          <span class="lbl">Ποιότητα</span>
-        </div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-left reveal-l">
+        <div class="about-num">01</div>
+        <div class="label">Για Εμάς</div>
+        <h2>Πάθος για τον<br/><em>Τέλειο Καφέ</em></h2>
+        <div class="about-rule"></div>
+        <p class="about-tagline">Κάθε φλιτζάνι είναι μια εμπειρία, όχι απλώς μια συνήθεια.</p>
       </div>
-
-      <div class="about-text reveal reveal-delay-2">
-        <span class="section-label">Η Ιστορία μας</span>
-        <h2 class="section-title">Το αγαπημένο στέκι<br><em style="color:var(--gold)">της γειτονιάς</em></h2>
-        <p>
-          Στο <strong>Bellissimo Espresso Point</strong> πιστεύουμε ότι ένας καλός καφές μπορεί να αλλάξει τη μέρα σου. Βρισκόμαστε στη <strong>Λεωφ. Βασιλίσσης Όλγας 41</strong>, στο κέντρο της Θεσσαλονίκης, και καθημερινά σερβίρουμε το καλύτερο espresso για τους κατοίκους και επισκέπτες της πόλης.
-        </p>
-        <p>
-          Από το πρώτο πρωινό espresso μέχρι το απογευματινό freddo cappuccino, κάθε φλιτζάνι φτιάχνεται με μεράκι, <strong>εκλεκτά blends</strong> και τεχνική που σέβεται τον καφέ. Εδώ δεν πίνεις απλώς καφέ — ζεις μια εμπειρία.
-        </p>
-        <div class="about-stats">
-          <div class="stat">
-            <span class="stat-num">★ 4.8</span>
-            <span class="stat-lbl">Google Rating</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">07:00</span>
-            <span class="stat-lbl">Ανοίγουμε</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">7/7</span>
-            <span class="stat-lbl">Ημέρες</span>
-          </div>
+      <div class="about-right reveal-r">
+        <p>Στο <strong>Ortus</strong> πιστεύουμε ότι η ποιότητα αρχίζει από την επιλογή. Από τους κόκκους καφέ μέχρι τα φρέσκα υλικά κάθε σάντουιτς, κάθε λεπτομέρεια έχει σημασία για εμάς.</p>
+        <p>Στη Λεωφόρο Βασιλίσσης Όλγας σας περιμένουμε κάθε πρωί με ένα χαμόγελο και τον καλύτερο καφέ της ημέρας σας. Η ομάδα μας είναι εδώ για να κάνει κάθε επίσκεψη αξέχαστη — γρήγορα, ευγενικά και με αγάπη για αυτό που κάνουμε.</p>
+        <p>Τα φρέσκα κρουασάν, τα ιδιαίτερα πρωινά και οι αρωματικοί καφέδες μας έχουν κερδίσει την εμπιστοσύνη της γειτονιάς. Ελάτε να το δείτε μόνοι σας.</p>
+        <div class="stats-row">
+          <div class="stat reveal delay-1"><div class="n">5★</div><div class="t">Google Reviews</div></div>
+          <div class="stat reveal delay-2"><div class="n">08:00</div><div class="t">Ανοίγουμε</div></div>
+          <div class="stat reveal delay-3"><div class="n">100%</div><div class="t">Φρέσκα Υλικά</div></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── MENU ───────────────────────────────────────── -->
-  <section id="menu">
-    <div class="menu-inner">
-      <div class="menu-header reveal">
-        <span class="section-label">Αυτό που Σερβίρουμε</span>
-        <h2 class="section-title">Ο Καφές μας &<br><em style="font-style:italic;color:var(--gold-dark)">τα Προϊόντα μας</em></h2>
+<!-- MARQUEE -->
+<div class="band">
+  <div class="band-track">
+    <span>Espresso</span><span class="dot">✦</span>
+    <span>Freddo Cappuccino</span><span class="dot">✦</span>
+    <span>Φρέσκα Κρουασάν</span><span class="dot">✦</span>
+    <span>Ποιοτικά Σνακ</span><span class="dot">✦</span>
+    <span>Cappuccino</span><span class="dot">✦</span>
+    <span>Πρωινό</span><span class="dot">✦</span>
+    <span>Freddo Espresso</span><span class="dot">✦</span>
+    <span>Σάντουιτς</span><span class="dot">✦</span>
+    <span>Espresso</span><span class="dot">✦</span>
+    <span>Freddo Cappuccino</span><span class="dot">✦</span>
+    <span>Φρέσκα Κρουασάν</span><span class="dot">✦</span>
+    <span>Ποιοτικά Σνακ</span><span class="dot">✦</span>
+    <span>Cappuccino</span><span class="dot">✦</span>
+    <span>Πρωινό</span><span class="dot">✦</span>
+    <span>Freddo Espresso</span><span class="dot">✦</span>
+    <span>Σάντουιτς</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-head sec-head reveal">
+      <div class="label">Τι Προσφέρουμε</div>
+      <h2>Το Μενού <em>Μας</em></h2>
+      <p class="sub">Από τον κλασικό espresso μέχρι τα φρέσκα σάντουιτς — όλα φτιαγμένα με επιλεγμένα υλικά.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="coffee">☕ Καφές</button>
+      <button class="tab" data-tab="food">🥐 Φαγητό &amp; Σνακ</button>
+    </div>
+    <div class="menu-grid">
+      <div class="m-card reveal delay-1" data-tab="coffee"><div class="m-icon">☕</div><div class="m-name">Espresso</div><p class="m-desc">Πυκνός, αρωματικός — η βάση κάθε καλού καφέ. Premium blend κόκκων.</p></div>
+      <div class="m-card reveal delay-2" data-tab="coffee"><div class="m-icon">☕</div><div class="m-name">Cappuccino</div><p class="m-desc">Βελούδινη ισορροπία espresso και αφρόγαλα με πλούσιο άρωμα.</p></div>
+      <div class="m-card reveal delay-3" data-tab="coffee"><div class="m-icon">🧊</div><div class="m-name">Freddo Espresso</div><p class="m-desc">Χτυπητός, δροσιστικός iced espresso. Το καλοκαιρινό αγαπημένο.</p></div>
+      <div class="m-card reveal delay-4" data-tab="coffee"><div class="m-icon">🧊</div><div class="m-name">Freddo Cappuccino</div><p class="m-desc">Κρύος espresso με κρεμώδες αφρόγαλα. Τέλεια δροσιά σε κάθε γουλιά.</p></div>
+      <div class="m-card hide reveal delay-1" data-tab="food"><div class="m-icon">🥐</div><div class="m-name">Κρουασάν</div><p class="m-desc">Φρέσκα κάθε μέρα με ιδιαίτερους γευστικούς συνδυασμούς.</p></div>
+      <div class="m-card hide reveal delay-2" data-tab="food"><div class="m-icon">🥪</div><div class="m-name">Σάντουιτς</div><p class="m-desc">Φρέσκα, ποιοτικά υλικά και γευστικές επιλογές για κάθε ώρα.</p></div>
+      <div class="m-card hide reveal delay-3" data-tab="food"><div class="m-icon">🍳</div><div class="m-name">Πρωινό</div><p class="m-desc">Πλούσιες επιλογές για δυναμικό ξεκίνημα ημέρας.</p></div>
+      <div class="m-card hide reveal delay-4" data-tab="food"><div class="m-icon">🥗</div><div class="m-name">Φρέσκα Σνακ</div><p class="m-desc">Ελαφριές, φρέσκες επιλογές όλη την ημέρα.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-left reveal-l">
+        <div class="label">Γιατί να μας Επιλέξετε</div>
+        <h2>Η Διαφορά<br/><em>Ortus</em></h2>
+        <div class="why-rule"></div>
+        <p>Δεν φτιάχνουμε απλώς καφέ. Φτιάχνουμε στιγμές που θέλετε να επαναλάβετε κάθε πρωί.</p>
       </div>
-
-      <div class="menu-grid">
-        <div class="menu-card reveal">
-          <div class="menu-card-icon">☕</div>
-          <div class="menu-card-name">Espresso</div>
-          <p class="menu-card-desc">Σφιχτό, αρωματικό, με κρέμα χρυσαφένια. Η βάση κάθε σωστού καφέ. Το αγαπημένο της γειτονιάς κάθε πρωί.</p>
-          <span class="menu-card-tag">Κλασικό</span>
-        </div>
-
-        <div class="menu-card reveal reveal-delay-1">
-          <div class="menu-card-icon">🧊</div>
-          <div class="menu-card-name">Freddo Espresso</div>
-          <p class="menu-card-desc">Διπλός espresso χτυπημένος με παγάκια για βελούδινη αφρόκρεμα. Δροσιά και γεύση μαζί — ιδανικό για τις ζεστές μέρες.</p>
-          <span class="menu-card-tag">Bestseller</span>
-        </div>
-
-        <div class="menu-card reveal reveal-delay-2">
-          <div class="menu-card-icon">🍦</div>
-          <div class="menu-card-name">Freddo Cappuccino</div>
-          <p class="menu-card-desc">Freddo espresso με αφρόγαλα παγωμένο, χτυπημένο στο χέρι. Γλυκό, δροσιστικό, αναπόφευκτο.</p>
-          <span class="menu-card-tag">Αγαπημένο</span>
-        </div>
-
-        <div class="menu-card reveal reveal-delay-3">
-          <div class="menu-card-icon">🥛</div>
-          <div class="menu-card-name">Latte</div>
-          <p class="menu-card-desc">Espresso με ατμισμένο γάλα σε τέλεια αναλογία. Βελούδινο, απαλό, για όσους αγαπούν τον καφέ τους ήπιο.</p>
-          <span class="menu-card-tag">Μαλακό</span>
-        </div>
-
-        <div class="menu-card reveal reveal-delay-1">
-          <div class="menu-card-icon">🍊</div>
-          <div class="menu-card-name">Φυσικοί Χυμοί</div>
-          <p class="menu-card-desc">Φρεσκοστυμμένοι χυμοί από εσπεριδοειδή και εποχιακά φρούτα. Η πιο φρέσκια επιλογή δίπλα στον καφέ σου.</p>
-          <span class="menu-card-tag">Φρέσκο</span>
-        </div>
-
-        <div class="menu-card reveal reveal-delay-2">
-          <div class="menu-card-icon">🥐</div>
-          <div class="menu-card-name">Σνακ & Μπουκιές</div>
-          <p class="menu-card-desc">Κρουασάν, σάντουιτς, κουλούρια και μικρές απολαύσεις που συνοδεύουν τέλεια κάθε καφέ. Γρήγορα, νόστιμα, φρέσκα.</p>
-          <span class="menu-card-tag">Γευστικό</span>
-        </div>
+      <div class="feats reveal-r">
+        <div class="feat"><div class="feat-num">01</div><div class="feat-body"><h4>Ποιοτικός Καφές</h4><p>Επιλεγμένοι κόκκοι και τέλεια προετοιμασία για μοναδική εμπειρία σε κάθε φλιτζάνι.</p></div></div>
+        <div class="feat"><div class="feat-num">02</div><div class="feat-body"><h4>Φρέσκα Υλικά Καθημερινά</h4><p>Κάθε προϊόν παρασκευάζεται με φρέσκα, επιλεγμένα υλικά — χωρίς συμβιβασμούς.</p></div></div>
+        <div class="feat"><div class="feat-num">03</div><div class="feat-body"><h4>Γρήγορη Εξυπηρέτηση</h4><p>Σεβόμαστε τον χρόνο σας. Γρήγορη εξυπηρέτηση χωρίς αναμονές.</p></div></div>
+        <div class="feat"><div class="feat-num">04</div><div class="feat-body"><h4>Ευγενικό Προσωπικό</h4><p>Η ομάδα μας σάς υποδέχεται πάντα με χαρά και επαγγελματισμό.</p></div></div>
+        <div class="feat"><div class="feat-num">05</div><div class="feat-body"><h4>Ευχάριστος Χώρος</h4><p>Καθαρό, όμορφο περιβάλλον που σάς κάνει να θέλετε να επιστρέφετε.</p></div></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── WHY US ─────────────────────────────────────── -->
-  <section id="why">
-    <div class="why-inner">
-      <div class="why-header reveal">
-        <span class="section-label">Η Διαφορά μας</span>
-        <h2 class="section-title">Γιατί να<br><em style="color:var(--gold)">μας επιλέξεις</em></h2>
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="container">
+    <div class="testi-head reveal">
+      <div class="label">Τι Λένε οι Πελάτες Μας</div>
+      <h2>Αληθινές <em>Εμπειρίες</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard reveal delay-1"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Από τους καλύτερους καφέδες που έχω πιει. Τα παιδιά πολύ ευγενικά και εξυπηρετικά."</p><div class="tcard-author">Πελάτης Google</div></div>
+      <div class="tcard reveal delay-2"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Εξαιρετικός καφές και φρέσκα σνακ. Γίνεσαι μόνιμος πελάτης χωρίς να το καταλαβαίνεις!"</p><div class="tcard-author">Πελάτης Google</div></div>
+      <div class="tcard reveal delay-3"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Πολύ όμορφος χώρος και άψογη εξυπηρέτηση. Το προτείνω ανεπιφύλακτα σε όλους."</p><div class="tcard-author">Πελάτης Google</div></div>
+      <div class="tcard reveal delay-1"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Καλύτερος καφές στην περιοχή. Δεν πάω πλέον πουθενά αλλού!"</p><div class="tcard-author">Πελάτης Google</div></div>
+      <div class="tcard reveal delay-2"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Φρέσκα σάντουιτς και πολύ ποιοτικά υλικά. Το πρωινό εδώ είναι κάτι ξεχωριστό!"</p><div class="tcard-author">Πελάτης Google</div></div>
+      <div class="tcard reveal delay-3"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Τα κρουασάν τους είναι απλά τέλεια. Αξίζει να έρθετε μόνο και μόνο για αυτά!"</p><div class="tcard-author">Πελάτης Google</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="loc-layout">
+      <div class="loc-left reveal-l">
+        <div class="label">Βρείτε Μας</div>
+        <h2>Στην Καρδιά της<br/><em>Θεσσαλονίκης</em></h2>
+        <div class="loc-rule"></div>
+        <p>Βρισκόμαστε στη Λεωφόρο Βασιλίσσης Όλγας, μία από τις ομορφότερες λεωφόρους της Θεσσαλονίκης, σε εύκολη πρόσβαση και κοντά στη θάλασσα.</p>
+        <div class="loc-details">
+          <div class="loc-row"><div class="loc-ico">📍</div><div class="loc-info"><strong>Διεύθυνση</strong><span>Λεωφ. Βασιλίσσης Όλγας 55<br/>Θεσσαλονίκη 54641</span></div></div>
+          <div class="loc-row"><div class="loc-ico">📞</div><div class="loc-info"><strong>Τηλέφωνο</strong><span><a href="tel:2316024049">2316 024 049</a></span></div></div>
+          <div class="loc-row"><div class="loc-ico">🕐</div><div class="loc-info"><strong>Ώρες Λειτουργίας</strong><span>Δευτ – Παρ &amp; Κυριακή: 08:00 – 16:00<br/>Σάββατο: Κλειστά</span></div></div>
+        </div>
       </div>
-
-      <div class="why-grid">
-        <div class="why-card reveal">
-          <div class="why-num">01</div>
-          <div class="why-title">Ποιοτικός Καφές</div>
-          <p class="why-desc">Επιλεγμένα blends από τους καλύτερους παραγωγούς, σωστά αλεσμένα και εξτρακτάρουμε με μεράκι κάθε φορά.</p>
-        </div>
-        <div class="why-card reveal reveal-delay-1">
-          <div class="why-num">02</div>
-          <div class="why-title">Φιλικό Προσωπικό</div>
-          <p class="why-desc">Χαμόγελο, ζεστασιά και υπομονή σε κάθε παραγγελία. Το προσωπικό μας σε κάνει να νιώθεις σπίτι σου.</p>
-        </div>
-        <div class="why-card reveal reveal-delay-2">
-          <div class="why-num">03</div>
-          <div class="why-title">Τοπικό Αγαπημένο</div>
-          <p class="why-desc">Χρόνια στην καρδιά της Θεσσαλονίκης, αγαπημένο στέκι γειτόνων, φοιτητών και επαγγελματιών της περιοχής.</p>
-        </div>
-        <div class="why-card reveal reveal-delay-3">
-          <div class="why-num">04</div>
-          <div class="why-title">Γρήγορη Εξυπηρέτηση</div>
-          <p class="why-desc">Ο καφές σου έτοιμος σε χρόνο μηδέν. Γιατί ξέρουμε ότι η μέρα σε περιμένει και σεβόμαστε τον χρόνο σου.</p>
-        </div>
+      <div class="map-wrap reveal-r">
+        <iframe src="https://maps.google.com/maps?q=Λεωφ.+Βασιλίσσης+Όλγας+55,+Θεσσαλονίκη+54641&output=embed&z=15" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ortus Coffee Map"></iframe>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── REVIEWS ─────────────────────────────────────── -->
-  <section id="reviews">
-    <div class="reviews-inner">
-      <div class="reviews-header reveal">
-        <span class="section-label">Τι Λένε οι Πελάτες μας</span>
-        <h2 class="section-title">Αληθινές<br><em style="font-style:italic;color:var(--gold-dark)">Εμπειρίες</em></h2>
+<!-- HOURS STRIP -->
+<section id="hours">
+  <div class="container">
+    <div class="hours-inner">
+      <div class="hday reveal delay-1"><span class="day">Δευτέρα</span><span class="time">08:00 – 16:00</span></div>
+      <div class="hday reveal delay-2"><span class="day">Τρίτη</span><span class="time">08:00 – 16:00</span></div>
+      <div class="hday reveal delay-3"><span class="day">Τετάρτη</span><span class="time">08:00 – 16:00</span></div>
+      <div class="hday reveal delay-4"><span class="day">Πέμπτη</span><span class="time">08:00 – 16:00</span></div>
+      <div class="hday reveal delay-5"><span class="day">Παρασκευή</span><span class="time">08:00 – 16:00</span></div>
+      <div class="hday closed reveal"><span class="day">Σάββατο</span><span class="time">Κλειστά</span></div>
+      <div class="hday reveal delay-1"><span class="day">Κυριακή</span><span class="time">08:00 – 16:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="cta-text reveal-l">
+        <h2>Ελάτε να σας<br/><em>Φτιάξουμε τον Καφέ σας</em></h2>
+        <p>Ανοιχτά κάθε μέρα (εκτός Σαββάτου) από τις 08:00.</p>
       </div>
+      <a href="tel:2316024049" class="btn-cta reveal-r">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.19 12.9 19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        2316 024 049
+      </a>
+    </div>
+  </div>
+</section>
 
-      <div class="reviews-grid">
-        <!-- Featured review -->
-        <div class="review-card reveal">
-          <div class="review-quote">"</div>
-          <p class="review-text">
-            Ο καλύτερος καφές στη Θεσσαλονίκη. Κάθε φορά που έρχομαι στην πόλη, το Bellissimo είναι η πρώτη μου στάση — δεν φεύγω χωρίς τον espresso μου.
-          </p>
-          <div class="review-author">
-            <div class="review-avatar" style="background:var(--gold)">Μ</div>
-            <div>
-              <div class="review-name">Μαρία Παπαδοπούλου</div>
-              <div class="review-stars">★★★★★</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="review-card reveal reveal-delay-1">
-          <div class="review-quote">"</div>
-          <p class="review-text">Μαγαζί διαμαντάκι. Φοβερός καφές και απίστευτα ευγενικό προσωπικό. Τους συστήνω ανεπιφύλακτα!</p>
-          <div class="review-author">
-            <div class="review-avatar" style="background:var(--black);color:var(--gold)">Κ</div>
-            <div>
-              <div class="review-name">Κώστας Νικολάου</div>
-              <div class="review-stars">★★★★★</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="review-card reveal reveal-delay-2">
-          <div class="review-quote">"</div>
-          <p class="review-text">Από τα λίγα μαγαζιά στη Θεσσαλονίκη με πραγματικά σωστή ποιότητα καφέ. Μόνιμος πελάτης πια!</p>
-          <div class="review-author">
-            <div class="review-avatar" style="background:var(--warm-gray);color:var(--black)">Α</div>
-            <div>
-              <div class="review-name">Αντώνης Δημητρίου</div>
-              <div class="review-stars">★★★★★</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="review-card reveal reveal-delay-1">
-          <div class="review-quote">"</div>
-          <p class="review-text">Το καλύτερο μαγαζί για καφέ στη γειτονιά. Υπέροχη εξυπηρέτηση, γρήγορο, νόστιμο. Μπράβο τους!</p>
-          <div class="review-author">
-            <div class="review-avatar" style="background:var(--gold-dark);color:var(--white)">Σ</div>
-            <div>
-              <div class="review-name">Σοφία Γεωργίου</div>
-              <div class="review-stars">★★★★★</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="review-card reveal reveal-delay-2">
-          <div class="review-quote">"</div>
-          <p class="review-text">Freddo cappuccino που σε αφήνει άφωνο. Το έχω δοκιμάσει σε πολλά μαγαζιά — εδώ είναι απλά ξεχωριστό.</p>
-          <div class="review-author">
-            <div class="review-avatar" style="background:var(--black);color:var(--gold)">Ν</div>
-            <div>
-              <div class="review-name">Νίκος Αλεξάνδρου</div>
-              <div class="review-stars">★★★★★</div>
-            </div>
-          </div>
-        </div>
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-wrap">
+      <div>
+        <div class="foot-logo">Ortus</div>
+        <p class="foot-tagline">Εξαιρετικός καφές και φρέσκα σνακ στη Λεωφόρο Βασιλίσσης Όλγας.<br/>Σας περιμένουμε κάθε πρωί.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Επικοινωνία</h5>
+        <a href="tel:2316024049">2316 024 049</a>
+        <p>Λεωφ. Βασιλίσσης Όλγας 55</p>
+        <p>Θεσσαλονίκη 54641</p>
+      </div>
+      <div class="foot-col">
+        <h5>Ωράριο</h5>
+        <p>Δευτ – Παρ: 08:00 – 16:00</p>
+        <p>Κυριακή: 08:00 – 16:00</p>
+        <p>Σάββατο: Κλειστά</p>
       </div>
     </div>
-  </section>
-
-  <!-- ── GALLERY ─────────────────────────────────────── -->
-  <section id="gallery">
-    <div class="gallery-header reveal">
-      <span class="section-label">Η Ατμόσφαιρά μας</span>
-      <h2 class="section-title" style="color:var(--white)">Στιγμές<br><em style="color:var(--gold)">Bellissimo</em></h2>
+    <div class="foot-bottom">
+      <p>© 2025 Ortus Coffee · Θεσσαλονίκη</p>
+      <a href="tel:2316024049">2316 024 049</a>
     </div>
+  </div>
+</footer>
 
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="Espresso bar Θεσσαλονίκη - Bellissimo" loading="lazy" />
-        <div class="gallery-item-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=600&q=80" alt="Freddo espresso παρασκευή" loading="lazy" />
-        <div class="gallery-item-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Barista καφές Θεσσαλονίκη" loading="lazy" />
-        <div class="gallery-item-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte art καφές" loading="lazy" />
-        <div class="gallery-item-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600&q=80" alt="Coffee shop εσωτερικό" loading="lazy" />
-        <div class="gallery-item-overlay"></div>
-      </div>
-    </div>
-  </section>
+<script>
+// NAV
+const nav = document.getElementById('nav');
+const solid = () => nav.classList.toggle('solid', scrollY > 50);
+window.addEventListener('scroll', solid, {passive:true});
+solid();
 
-  <!-- ── CONTACT ─────────────────────────────────────── -->
-  <section id="contact">
-    <div class="contact-inner">
-      <div class="contact-grid">
+// MOBILE
+const mob = document.getElementById('mob');
+document.getElementById('burger').addEventListener('click', () => mob.classList.add('open'));
+document.getElementById('mobClose').addEventListener('click', () => mob.classList.remove('open'));
+mob.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mob.classList.remove('open')));
 
-        <div class="contact-info">
-          <div class="reveal">
-            <span class="section-label">Επικοινωνία</span>
-            <h2 class="section-title">Βρες μας<br><em style="font-style:italic;color:var(--gold-dark)">σήμερα</em></h2>
-          </div>
+// TABS
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+    const act = tab.dataset.tab;
+    document.querySelectorAll('.m-card').forEach(c => c.classList.toggle('hide', c.dataset.tab !== act));
+  });
+});
 
-          <div class="contact-block reveal">
-            <span class="contact-block-label">📍 Διεύθυνση</span>
-            <span class="contact-block-value">
-              Λεωφ. Βασιλίσσης Όλγας 41<br>
-              Θεσσαλονίκη 54641
-            </span>
-          </div>
-
-          <div class="contact-block reveal">
-            <span class="contact-block-label">📞 Τηλέφωνο</span>
-            <span class="contact-block-value">
-              <a href="tel:2310821906">2310 821 906</a>
-            </span>
-          </div>
-
-          <div class="contact-block reveal">
-            <span class="contact-block-label">🕐 Ώρες Λειτουργίας</span>
-            <div class="hours-table">
-              <div class="hours-row"><span class="day">Δευτέρα</span><span class="time">07:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Τρίτη</span><span class="time">07:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Τετάρτη</span><span class="time">07:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Πέμπτη</span><span class="time">07:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Παρασκευή</span><span class="time">07:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Σάββατο</span><span class="time">08:00 – 22:00</span></div>
-              <div class="hours-row"><span class="day">Κυριακή</span><span class="time">08:00 – 22:00</span></div>
-            </div>
-          </div>
-
-          <!-- Mobile call button -->
-          <div class="call-btn-mobile">
-            <a href="tel:2310821906">📞 Κάλεσε Μας Τώρα</a>
-          </div>
-        </div>
-
-        <div class="contact-map reveal reveal-delay-2">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028.3!2d22.9436!3d40.6296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a838f8a4c34e91%3A0x0!2s%CE%9B%CE%B5%CF%89%CF%86.+%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%AF%CF%83%CF%83%CE%B7%CF%82+%CE%8C%CE%BB%CE%B3%CE%B1%CF%82+41%2C+%CE%98%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7+546+41!5e0!3m2!1sel!2sgr!4v1234567890"
-            title="Bellissimo Espresso Point - Χάρτης Θεσσαλονίκη"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ─────────────────────────────────────── -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">Bellissimo Espresso Point</div>
-      <p class="footer-tagline">Καφές Θεσσαλονίκη · Espresso Bar · Λεωφ. Βασιλίσσης Όλγας 41</p>
-      <div class="footer-sep"></div>
-      <p class="footer-bottom">
-        © 2025 Bellissimo Espresso Point · Θεσσαλονίκη · <a href="tel:2310821906" style="color:var(--gold);text-decoration:none;">2310 821 906</a>
-      </p>
-    </div>
-  </footer>
-
-  <!-- ── JS ─────────────────────────────────────────── -->
-  <script>
-    // Navbar scroll
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    });
-
-    // Mobile menu
-    const toggle = document.getElementById('menuToggle');
-    const mobile = document.getElementById('mobileMenu');
-    const close  = document.getElementById('menuClose');
-    toggle.addEventListener('click', () => mobile.classList.add('open'));
-    close.addEventListener('click',  () => mobile.classList.remove('open'));
-    function closeMobile() { mobile.classList.remove('open'); }
-
-    // Reveal on scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    reveals.forEach(el => observer.observe(el));
-  </script>
+// REVEAL
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)} }), {threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
